@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AquaSentry — Presentation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg1:#041026; --bg2:#071733;
+    --accent-from:#00d4ff; --accent-to:#7a00ff;
+    --glass: rgba(255,255,255,0.04);
+    --muted:#9fcbe3; --text:#eaf6ff;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:
+    radial-gradient(900px 400px at 10% 10%, rgba(0,45,80,0.26), transparent),
+    linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--text);-webkit-font-smoothing:antialiased}
+  .deck{
+    width:1200px;height:720px;max-width:calc(100vw - 32px);max-height:calc(100vh - 32px);
+    margin:20px auto;border-radius:14px;padding:28px;display:flex;flex-direction:column;
+    gap:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow:0 28px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);overflow:hidden;
+  }
+
+  .header{display:flex;justify-content:space-between;align-items:center}
+  .brand{font-size:13px;color:var(--muted);font-weight:700}
+  .dots{display:flex;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.06);transition:all .28s}
+  .dot.active{background:linear-gradient(90deg,var(--accent-from),var(--accent-to));transform:scale(1.18);box-shadow:0 8px 30px rgba(122,0,255,0.12)}
+
+  .stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
+  .slide{width:100%;height:100%;display:none;padding:30px;border-radius:12px;backdrop-filter: blur(6px);
+    border:1px solid rgba(255,255,255,0.02);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));overflow:hidden}
+  .slide.active{display:flex;animation:slideIn .45s ease both}
+  @keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  .left{width:62%;padding-right:20px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+  .right{width:38%;display:flex;align-items:center;justify-content:center}
+  .badge{display:inline-block;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.02);color:var(--muted);font-weight:700;font-size:13px}
+  .title{font-size:56px;font-weight:800;line-height:1;color:transparent;
+    background:linear-gradient(90deg,var(--accent-from),var(--accent-to));
+    -webkit-background-clip:text}
+  .subtitle{font-size:16px;color:var(--muted);font-weight:600}
+  .desc{color:#cfeefb;line-height:1.6;font-size:15px;max-width:100%}
+  .card{width:100%;height:100%;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+    display:flex;align-items:center;justify-content:center;padding:12px;border:1px solid rgba(255,255,255,0.02)}
+  .placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);gap:8px;text-align:center}
+
+  /* image fill */
+  .img-fit{width:100%;height:100%;object-fit:cover;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.45)}
+
+  /* footer controls */
+  .controls{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .buttons{display:flex;gap:10px}
+  .btn{padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.03);color:var(--text);font-weight:700;cursor:pointer}
+  .btn.primary{background:linear-gradient(90deg,var(--accent-from),var(--accent-to));border:none;color:#031226}
+  .hint{color:var(--muted);font-size:13px}
+
+  /* small responsive */
+  @media (max-width:900px){
+    .deck{padding:18px}
+    .title{font-size:34px}
+    .left{width:100%}
+    .right{display:none}
+  }
+
+  /* slide-specific niceties */
+  .features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+  .feat{padding:12px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+  .icon-circle{width:68px;height:68px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
+
+  /* subtle appear animation for elements */
+  .stagger{opacity:0;transform:translateY(10px);animation:appear .5s ease forwards}
+  .stagger.delay-1{animation-delay:.08s}
+  .stagger.delay-2{animation-delay:.16s}
+  .stagger.delay-3{animation-delay:.24s}
+  @keyframes appear{to{opacity:1;transform:none}}
+
+</style>
+</head>
+<body>
+<div class="deck" role="application" aria-label="AquaSentry presentation">
+  <div class="header">
+    <div class="brand">Our innovative project</div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="stage" id="stage">
+    <!-- Slide 1: Intro -->
+    <section class="slide active" data-index="0">
+      <div class="left">
+        <div class="badge stagger delay-1">Viksit Bharat Abhiyan — Buildthon</div>
+        <div class="title stagger delay-2">AquaSentry</div>
+        <div class="subtitle stagger delay-3">Smart, low-cost, local water quality sentinel</div>
+        <div class="desc stagger" style="margin-top:12px">
+          A self-powered node that checks handpumps and taps, gives an immediate simple verdict for users,
+          and stores precise hourly logs for technicians. Designed for rural scaling under Atmanirbhar Bharat.
+        </div>
+      </div>
+      <div class="right">
+        <div class="card">
+          <div class="placeholder">
+            <!-- Futuristic mockup graphic (CSS styled) -->
+            <svg width="210" height="150" viewBox="0 0 210 150" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#00d4ff"/><stop offset="1" stop-color="#7a00ff"/></linearGradient>
+              </defs>
+              <rect rx="14" width="210" height="150" fill="url(#g)" opacity="0.14"/>
+              <g transform="translate(18,26)">
+                <rect x="0" y="0" width="120" height="60" rx="8" fill="#021526" stroke="#0b3b52"/>
+                <rect x="130" y="0" width="58" height="58" rx="8" fill="#021526" stroke="#0b3b52"/>
+              </g>
+            </svg>
+            <div style="font-weight:700;color:var(--muted)">AquaSentry — Visual mock</div>
+            <div class="hint">Design-only here; media slides below</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Problem image #1 (handpump) -->
+    <section class="slide" data-index="1">
+      <div style="display:flex;width:100%;height:100%;">
+        <div style="width:55%;padding-right:18px;display:flex;flex-direction:column;justify-content:center;">
+          <div class="badge">Problem — Source contamination</div>
+          <div class="title" style="font-size:38px">Unsafe local water sources</div>
+          <div class="desc" style="margin-top:12px">Many handpumps and open wells are untested. Villagers often drink or use contaminated water unknowingly.</div>
+          <div class="features">
+            <div class="feat"><strong>Health</strong><div class="hint">Waterborne disease risk</div></div>
+            <div class="feat"><strong>Cost</strong><div class="hint">Medical & productivity loss</div></div>
+            <div class="feat"><strong>Invisible</strong><div class="hint">No quick local test</div></div>
+            <div class="feat"><strong>Maintenance</strong><div class="hint">Rare checks, expensive labs</div></div>
+          </div>
+        </div>
+        <div style="width:45%;display:flex;align-items:center;justify-content:center;">
+          <div class="card" style="height:100%;">
+            <!-- Handpump image from Wikimedia (public view) -->
+            <img class="img-fit" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Hand_water_pump_in_India_%283382861084%29.jpg/1024px-Hand_water_pump_in_India_%283382861084%29.jpg" alt="Handpump image">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: Problem image #2 (polluted water) -->
+    <section class="slide" data-index="2">
+      <div style="display:flex;width:100%;height:100%;">
+        <div style="width:45%;display:flex;align-items:center;justify-content:center;">
+          <div class="card" style="height:100%;">
+            <!-- Polluted water image -->
+            <img class="img-fit" src="https://images.picxy.com/cache/2020/5/22/77dc1adc19df4345e8a6de03482494e4.jpg" alt="Polluted water">
+          </div>
+        </div>
+        <div style="width:55%;padding-left:18px;display:flex;flex-direction:column;justify-content:center;">
+          <div class="badge">Problem — Consequences</div>
+          <div class="title" style="font-size:38px">Sickness, expenses, lost work</div>
+          <div class="desc" style="margin-top:12px">Contaminants and pathogens lead to illness and higher household costs. Lack of awareness is the key issue.</div>
+          <div style="margin-top:14px" class="hint">Image shows typical contamination and local usage; ideal for audience empathy.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Solution overview (design only) -->
+    <section class="slide" data-index="3">
+      <div class="left">
+        <div class="badge">Solution — Overview</div>
+        <div class="title" style="font-size:40px">AquaSentry — Field guardian</div>
+        <div class="desc" style="margin-top:12px">Low-cost node that classifies water as: <strong>Safe for drinking</strong>, <strong>Washing only</strong>, or <strong>Unsafe</strong>. Simple icons, local display, and microSD logging for technicians.</div>
+        <ul style="margin-top:12px;color:var(--muted);line-height:1.7">
+          <li>Compact, affordable build (~₹3.5k)</li>
+          <li>Battery-first, optional solar trickle</li>
+          <li>Buttons for Live / Prev / Next / Prev-Day</li>
+        </ul>
+      </div>
+      <div class="right">
+        <div class="card">
+          <div class="placeholder"><div style="font-weight:800">Design: verdict + icon</div><div class="hint">Futuristic UI mock — no photo</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: How it works hardware -->
+    <section class="slide" data-index="4">
+      <div class="left">
+        <div class="badge">How it works</div>
+        <div class="title" style="font-size:38px">Hardware & Power</div>
+        <div class="desc" style="margin-top:12px">Sensor probe in flow; controller (Arduino/ESP32); 18650 battery + TP4056; boost to 5V; small OLED for verdict; microSD for logs. Optional mini solar panel for trickle charge.</div>
+      </div>
+      <div class="right">
+        <div class="card">
+          <div class="placeholder"><div class="small">Replace with components photo if desired</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: How it works software / UI -->
+    <section class="slide" data-index="5">
+      <div class="left">
+        <div class="badge">Software & UI</div>
+        <div class="title" style="font-size:38px">Logic & Logging</div>
+        <div class="desc" style="margin-top:12px">Sensors → averaging → verdict thresholds → display. Hourly logs with timestamps. Buttons for navigation and Prev-Day jump. Simple CSV for technicians.</div>
+      </div>
+      <div class="right">
+        <div class="card">
+          <div class="placeholder"><div class="small">Mock UI: big icon + one-line verdict + bottom exact readings</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7: Impact & Call to Action -->
+    <section class="slide" data-index="6">
+      <div class="left">
+        <div class="badge">Impact & Next steps</div>
+        <div class="title" style="font-size:36px">Pilot, refine, scale</div>
+        <div class="desc" style="margin-top:12px">Pilot in two villages, refine thresholds and casing, create training for local maintenance, then scale under Atmanirbhar Bharat with local manufacturing partners.</div>
+        <div style="margin-top:14px" class="hint">Ready for demo: prototype, readings CSV, and short training guide.</div>
+      </div>
+      <div class="right">
+        <div class="card">
+          <div class="placeholder"><div class="small">Thank you — questions?</div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="controls">
+    <div class="buttons">
+      <button class="btn" id="prevBtn">◀ Prev</button>
+      <button class="btn primary" id="nextBtn">Next ▶</button>
+      <div class="hint" style="padding-left:12px">Use ← → keys</div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="hint">Slide <span id="current">1</span> / <span id="total">7</span></div>
+      <button class="btn" id="notesBtn">Presenter Notes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Presenter notes modal -->
+<div id="notesModal" style="display:none;position:fixed;inset:0;background:rgba(2,6,20,0.6);align-items:center;justify-content:center">
+  <div style="background:#061224;padding:18px;border-radius:10px;color:var(--text);width:900px;max-width:92%;box-shadow:0 20px 60px rgba(0,0,0,0.6)">
+    <h3 style="margin:0 0 8px 0">Presenter notes</h3>
+    <p style="color:var(--muted);margin:0 0 12px 0">Use this modal to show speaker notes. To replace problem images locally, download them and replace the <code>src</code> URLs in the HTML.</p>
+    <div style="text-align:right"><button class="btn" id="closeNotes">Close</button></div>
+  </div>
+</div>
+
+<script>
+  // build slide list and dots
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const dots = document.getElementById('dots');
+  const currentEl = document.getElementById('current');
+  const totalEl = document.getElementById('total');
+  totalEl.textContent = total;
+  let idx = 0;
+
+  slides.forEach((s,i)=>{
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0? ' active':'');
+    d.dataset.i = i;
+    d.title = 'Slide ' + (i+1);
+    d.addEventListener('click', ()=> go(i));
+    dots.appendChild(d);
+  });
+
+  function update(){
+    slides.forEach((s,i)=> s.classList.toggle('active', i===idx));
+    document.querySelectorAll('.dot').forEach((d,i)=> d.classList.toggle('active', i===idx));
+    currentEl.textContent = idx+1;
+  }
+  function go(i){
+    idx = Math.max(0, Math.min(total-1, i));
+    update();
+  }
+  document.getElementById('nextBtn').addEventListener('click', ()=> go(idx+1));
+  document.getElementById('prevBtn').addEventListener('click', ()=> go(idx-1));
+  window.addEventListener('keydown', (e)=>{
+    if(e.key === 'ArrowRight') go(idx+1);
+    if(e.key === 'ArrowLeft') go(idx-1);
+  });
+
+  // modal notes
+  const notesModal = document.getElementById('notesModal');
+  document.getElementById('notesBtn').addEventListener('click', ()=> notesModal.style.display = 'flex');
+  document.getElementById('closeNotes').addEventListener('click', ()=> notesModal.style.display = 'none');
+  notesModal.addEventListener('click', (ev)=> { if(ev.target === notesModal) notesModal.style.display = 'none' });
+
+  // make first-slide staggered reveals happen after load
+  window.addEventListener('load', ()=> {
+    document.querySelectorAll('.stagger').forEach(el=>{
+      // force reflow then play animation (CSS handles delays)
+      void el.offsetWidth;
+      el.style.opacity = '1';
+    });
+  });
+
+  // prevent accidental scrolling on touch
+  document.addEventListener('touchmove', function(e){ e.preventDefault(); }, {passive:false});
+</script>
+</body>
+  </html>
